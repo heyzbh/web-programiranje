@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tim Burton - Tribute stranica</title>
+    <link rel="stylesheet" href="css/meni.css">
+    <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+
+    <!-- SIDEBAR MENI: checkbox je sakriven, klik na label ga cekira i CSS onda pomjeri meni -->
+    <input type="checkbox" id="meni-toggle">
+    <label for="meni-toggle" class="meni-ikona">
+        <span class="crta crta-1"></span>
+        <span class="crta crta-2"></span>
+        <span class="crta crta-3"></span>
+    </label>
+
+    <aside id="sidebar">
+        <p class="sidebar-naslov">Tim Burton <small>Noć vještica 2026</small></p>
+        <ul>
+            <li><a href="#title">Početak</a></li>
+            <li><a href="#tribute-info">Hronologija</a></li>
+            <li><a href="#filmovi">Najpoznatiji filmovi</a></li>
+            <li><a href="#saradnici">Stalni saradnici</a></li>
+            <li><a href="https://www.imdb.com/name/nm0000318/" target="_blank">IMDb profil</a></li>
+            <li><a href="https://bs.wikipedia.org/wiki/Tim_Burton" target="_blank">Wikipedia</a></li>
+        </ul>
+    </aside>
+
+    <main id="main">
+        <header id="title">
+            <h1>Tim Burton</h1>
+            <p class="podnaslov">Režiser koji je od mraka napravio bajku</p>
+        </header>
+
+        <figure id="img-div">
+            <img id="image"
+                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Tim_Burton-63605.jpg/500px-Tim_Burton-63605.jpg"
+                 alt="Tim Burton na festivalu">
+            <figcaption id="img-caption">
+                Tim Burton (rođen 25. augusta 1958, Burbank, Kalifornija) - američki režiser, producent,
+                scenarista i ilustrator.
+            </figcaption>
+        </figure>
+
+        <section id="tribute-info">
+            <h2>Hronologija</h2>
+            <ul class="hronologija">
+                <li><span class="godina">1958</span> Rođen u Burbanku, kao dijete je crtao i snimao kratke horor filmove kamerom od 8 mm.</li>
+                <li><span class="godina">1976</span> Upisuje animaciju na California Institute of the Arts (CalArts).</li>
+                <li><span class="godina">1979</span> Počinje raditi kao animator u Disneyu.</li>
+                <li><span class="godina">1982</span> Snima kratki stop-motion film <em>Vincent</em>, koji naratira njegov idol Vincent Price.</li>
+                <li><span class="godina">1985</span> Prvi dugometražni film - <em>Pee-wee's Big Adventure</em>.</li>
+                <li><span class="godina">1988</span> <em>Beetlejuice</em> postaje hit i pokazuje njegov gotički humor.</li>
+                <li><span class="godina">1989</span> Režira <em>Batmana</em> sa Michaelom Keatonom.</li>
+                <li><span class="godina">1990</span> <em>Edward Scissorhands</em> - prva saradnja sa Johnnyjem Deppom.</li>
+                <li><span class="godina">2005</span> Izlaze <em>Charlie i tvornica čokolade</em> i animirani <em>Corpse Bride</em>.</li>
+                <li><span class="godina">2022</span> Režira prve epizode serije <em>Wednesday</em>.</li>
+                <li><span class="godina">2024</span> Izlazi <em>Beetlejuice Beetlejuice</em>, a Burton dobija zvijezdu na Hollywoodskoj stazi slavnih.</li>
+            </ul>
+        </section>
+
+        <section id="filmovi">
+            <h2>Najpoznatiji filmovi</h2>
+            <div class="kartice">
+                <div class="kartica">
+                    <h3>Beetlejuice</h3>
+                    <p class="god">1988</p>
+                    <p>Duh "bio-egzorcista" kojeg mrtvi par zove da im otjera nove stanare iz kuće.</p>
+                </div>
+                <div class="kartica">
+                    <h3>Edward Scissorhands</h3>
+                    <p class="god">1990</p>
+                    <p>Nedovršeni mladić sa makazama umjesto ruku pokušava se uklopiti u šareno predgrađe.</p>
+                </div>
+                <div class="kartica">
+                    <h3>The Nightmare Before Christmas</h3>
+                    <p class="god">1993</p>
+                    <p>Jack Skellington, kralj Noći vještica, otkriva Božić. Burton je autor priče i producent.</p>
+                </div>
+                <div class="kartica">
+                    <h3>Corpse Bride</h3>
+                    <p class="god">2005</p>
+                    <p>Mladoženja greškom zaprosi mrtvu nevjestu i završi u zemlji mrtvih.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="saradnici">
+            <h2>Stalni saradnici</h2>
+            <p>Burton voli raditi sa istim ljudima, pa se ova imena stalno ponavljaju u njegovim filmovima:</p>
+            <ul>
+                <li><strong>Johnny Depp</strong> - glumio u osam njegovih filmova</li>
+                <li><strong>Helena Bonham Carter</strong> - glumica i dugogodišnja partnerica</li>
+                <li><strong>Danny Elfman</strong> - kompozitor muzike za skoro sve njegove filmove</li>
+                <li><strong>Michael Keaton</strong> i <strong>Winona Ryder</strong> - Beetlejuice ekipa</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>
+                Više o njegovom životu i radu pročitajte na
+                <a id="tribute-link" href="https://bs.wikipedia.org/wiki/Tim_Burton" target="_blank">Wikipediji</a>.
+            </p>
+        </footer>
+    </main>
+
+</body>
+</html>

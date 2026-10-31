@@ -1,0 +1,165 @@
+/* ===== Tribute stranica - Tim Burton ===== */
+
+body {
+    margin: 0;
+    padding: 40px 15px;
+    /* crno-bijele pruge kao u Burtonovim filmovima */
+    background: repeating-linear-gradient(
+        45deg,
+        #0b0b0b 0px,
+        #0b0b0b 30px,
+        #1c1c1c 30px,
+        #1c1c1c 60px
+    );
+    font-family: Georgia, "Times New Roman", serif;
+    color: #e6e6e6;
+}
+
+#main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    background-color: #17121c;
+    border: 2px solid #b98cf0;
+    border-radius: 10px;
+}
+
+/* ---------- naslov ---------- */
+
+#title {
+    text-align: center;
+}
+
+#title h1 {
+    margin: 0;
+    font-size: 54px;
+    letter-spacing: 4px;
+    color: #f2f2f2;
+    text-shadow: 3px 3px 0 #6a3fa0;
+}
+
+.podnaslov {
+    margin-top: 5px;
+    font-style: italic;
+    color: #b98cf0;
+}
+
+/* ---------- slika ---------- */
+
+#img-div {
+    margin: 30px auto;
+    padding: 12px;
+    max-width: 420px;
+    background-color: #0e0b12;
+    border: 1px solid #3a2d48;
+    text-align: center;
+}
+
+#image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    filter: grayscale(60%);
+}
+
+#img-caption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* ---------- sekcije ---------- */
+
+section {
+    margin-top: 40px;
+}
+
+h2 {
+    padding-bottom: 6px;
+    border-bottom: 2px dashed #6a3fa0;
+    color: #b98cf0;
+}
+
+.hronologija {
+    padding: 0;
+    list-style: none;
+}
+
+.hronologija li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.godina {
+    display: inline-block;
+    width: 55px;
+    margin-right: 8px;
+    padding: 2px 0;
+    background-color: #6a3fa0;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 3px;
+}
+
+/* ---------- kartice filmova ---------- */
+
+.kartice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.kartica {
+    flex: 1 1 170px;
+    padding: 15px;
+    background-color: #221a2b;
+    border-top: 4px solid #8fd16a; /* zelena kao Beetlejuice */
+    border-radius: 6px;
+}
+
+.kartica h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #f2f2f2;
+}
+
+.kartica .god {
+    margin: 4px 0 8px;
+    color: #8fd16a;
+    font-size: 13px;
+}
+
+.kartica p {
+    font-size: 14px;
+}
+
+/* ---------- footer ---------- */
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #aaa;
+}
+
+#tribute-link {
+    color: #8fd16a;
+    font-weight: bold;
+}
+
+#tribute-link:hover {
+    color: #b98cf0;
+}
+
+/* ---------- mobitel ---------- */
+
+@media (max-width: 600px) {
+    #main {
+        padding: 20px;
+    }
+
+    #title h1 {
+        font-size: 38px;
+    }
+}

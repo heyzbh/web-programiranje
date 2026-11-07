@@ -1,0 +1,659 @@
+/* =========================================================
+   Tim Burton - megastranica
+   Funkcionalnosti sa vjezbi:
+   1. sidebar toggle meni      -> .sidebar  (#sidebar-toggle)
+   2. hamburger meni           -> .hamburger (#nav-toggle)
+   3. animirani meni           -> flipInX + hover smanji ostale
+   4. select dropdown meni     -> .select-okvir
+   5. animirano gradient ghost dugme -> .ghost-dugme
+   ========================================================= */
+
+:root {
+    --pozadina: #0d0a10;
+    --panel: #18121e;
+    --ljubicasta: #9b6ce0;
+    --narandzasta: #ff8a2b;
+    --zelena: #8fd16a;
+    --tekst: #ece6f2;
+    --siva: #a69cb0;
+    --visina-nav: 64px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--visina-nav);
+}
+
+body {
+    margin: 0;
+    background-color: var(--pozadina);
+    color: var(--tekst);
+    font-family: "Lora", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+h1, h2, .logo {
+    font-family: "Creepster", cursive;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.skriveni-toggle {
+    display: none;
+}
+
+/* =========================================================
+   GORNJA NAVIGACIJA
+   ========================================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: var(--visina-nav);
+    padding: 0 25px;
+    background-color: rgba(13, 10, 16, 0.92);
+    border-bottom: 2px solid var(--ljubicasta);
+}
+
+.logo {
+    color: var(--tekst);
+    font-size: 28px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--narandzasta);
+}
+
+/* ---------- 3. ANIMIRANI MENI: hover smanji ostale ---------- */
+
+.nav-linkovi {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-linkovi a {
+    display: block;
+    padding: 8px 14px;
+    color: var(--tekst);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: transform 0.3s, opacity 0.3s, color 0.3s;
+}
+
+/* kad je mis iznad menija svi linkovi se smanje i izblijede... */
+.nav-linkovi:hover a {
+    transform: scale(0.88);
+    opacity: 0.5;
+}
+
+/* ...osim onog na kojem je mis */
+.nav-linkovi a:hover {
+    transform: scale(1.12);
+    opacity: 1;
+    color: var(--narandzasta);
+}
+
+/* =========================================================
+   1. SIDEBAR TOGGLE MENI
+   ========================================================= */
+
+.sidebar-ikona {
+    position: relative;
+    width: 28px;
+    height: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.sidebar-ikona span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--narandzasta);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s, top 0.3s;
+}
+
+.sidebar-ikona span:nth-child(1) { top: 0; }
+.sidebar-ikona span:nth-child(2) { top: 9px; }
+.sidebar-ikona span:nth-child(3) { top: 18px; }
+
+#sidebar-toggle:checked ~ .navbar .sidebar-ikona span:nth-child(1) {
+    top: 9px;
+    transform: rotate(45deg);
+}
+
+#sidebar-toggle:checked ~ .navbar .sidebar-ikona span:nth-child(2) {
+    opacity: 0;
+}
+
+#sidebar-toggle:checked ~ .navbar .sidebar-ikona span:nth-child(3) {
+    top: 9px;
+    transform: rotate(-45deg);
+}
+
+.sidebar {
+    position: fixed;
+    top: var(--visina-nav);
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    width: 270px;
+    padding: 20px 0;
+    background-color: var(--panel);
+    border-right: 2px solid var(--narandzasta);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+}
+
+#sidebar-toggle:checked ~ .sidebar {
+    transform: translateX(0);
+}
+
+.sidebar h2 {
+    margin: 0 20px 15px;
+    color: var(--narandzasta);
+}
+
+.sidebar-linkovi {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-linkovi a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--tekst);
+    text-decoration: none;
+    border-bottom: 1px solid #2a2032;
+    transition: background-color 0.2s, padding-left 0.2s;
+}
+
+.sidebar-linkovi a:hover {
+    padding-left: 30px;
+    background-color: #2a2032;
+}
+
+/* ---------- 3. ANIMIRANI MENI: flipInX kad se sidebar otvori ---------- */
+
+#sidebar-toggle:checked ~ .sidebar .sidebar-linkovi li {
+    animation: flipInX 0.7s both;
+}
+
+/* svaka stavka malo kasnije od prethodne */
+#sidebar-toggle:checked ~ .sidebar .sidebar-linkovi li:nth-child(2) { animation-delay: 0.08s; }
+#sidebar-toggle:checked ~ .sidebar .sidebar-linkovi li:nth-child(3) { animation-delay: 0.16s; }
+#sidebar-toggle:checked ~ .sidebar .sidebar-linkovi li:nth-child(4) { animation-delay: 0.24s; }
+#sidebar-toggle:checked ~ .sidebar .sidebar-linkovi li:nth-child(5) { animation-delay: 0.32s; }
+#sidebar-toggle:checked ~ .sidebar .sidebar-linkovi li:nth-child(6) { animation-delay: 0.40s; }
+
+@keyframes flipInX {
+    0% {
+        transform: perspective(400px) rotateX(90deg);
+        opacity: 0;
+    }
+    40% {
+        transform: perspective(400px) rotateX(-15deg);
+    }
+    70% {
+        transform: perspective(400px) rotateX(10deg);
+    }
+    100% {
+        transform: perspective(400px) rotateX(0deg);
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   2. HAMBURGER MENI (samo na manjim ekranima)
+   ========================================================= */
+
+.hamburger {
+    display: none;
+    position: relative;
+    width: 30px;
+    height: 22px;
+    margin-left: auto;
+    cursor: pointer;
+}
+
+.hamburger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--tekst);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s, top 0.3s;
+}
+
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 9px; }
+.hamburger span:nth-child(3) { top: 18px; }
+
+#nav-toggle:checked ~ .navbar .hamburger span:nth-child(1) {
+    top: 9px;
+    transform: rotate(45deg);
+}
+
+#nav-toggle:checked ~ .navbar .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+#nav-toggle:checked ~ .navbar .hamburger span:nth-child(3) {
+    top: 9px;
+    transform: rotate(-45deg);
+}
+
+@media (max-width: 800px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-linkovi {
+        position: absolute;
+        top: var(--visina-nav);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        background-color: var(--panel);
+        border-bottom: 2px solid var(--ljubicasta);
+    }
+
+    .nav-linkovi a {
+        padding: 14px 25px;
+    }
+
+    #nav-toggle:checked ~ .navbar .nav-linkovi {
+        display: flex;
+    }
+
+    /* i ovdje flipInX animacija */
+    #nav-toggle:checked ~ .navbar .nav-linkovi li {
+        animation: flipInX 0.6s both;
+    }
+
+    #nav-toggle:checked ~ .navbar .nav-linkovi li:nth-child(2) { animation-delay: 0.07s; }
+    #nav-toggle:checked ~ .navbar .nav-linkovi li:nth-child(3) { animation-delay: 0.14s; }
+    #nav-toggle:checked ~ .navbar .nav-linkovi li:nth-child(4) { animation-delay: 0.21s; }
+    #nav-toggle:checked ~ .navbar .nav-linkovi li:nth-child(5) { animation-delay: 0.28s; }
+}
+
+/* =========================================================
+   5. ANIMIRANO GRADIENT GHOST DUGME
+   ========================================================= */
+
+.ghost-dugme {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--tekst);
+    border-radius: 30px;
+    background: transparent;
+    background-size: 300% 100%;
+    color: var(--tekst);
+    font-size: 16px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.ghost-dugme:hover {
+    border-color: transparent;
+    background-image: linear-gradient(90deg, var(--ljubicasta), var(--narandzasta), var(--zelena), var(--ljubicasta));
+    box-shadow: 0 0 18px rgba(255, 138, 43, 0.45);
+    animation: gradijent 3s ease-in-out infinite alternate;
+}
+
+@keyframes gradijent {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: calc(var(--visina-nav) + 30px) 20px 60px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 75% 25%, rgba(255, 220, 150, 0.25) 0, rgba(255, 220, 150, 0) 12%),
+        radial-gradient(ellipse at bottom, #2a1840 0%, var(--pozadina) 70%);
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(56px, 12vw, 130px);
+    line-height: 1;
+    color: var(--narandzasta);
+    text-shadow: 0 0 25px rgba(255, 138, 43, 0.5);
+}
+
+.hero-mali {
+    margin: 0;
+    color: var(--ljubicasta);
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    font-size: 14px;
+}
+
+.hero-tekst {
+    max-width: 520px;
+    color: var(--siva);
+    font-style: italic;
+}
+
+.hero-dugmad {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* =========================================================
+   SEKCIJE
+   ========================================================= */
+
+.sekcija {
+    padding: 70px 20px;
+}
+
+.sekcija > * {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tamnija {
+    background-color: #120d16;
+}
+
+.sekcija h2 {
+    margin-top: 0;
+    font-size: 44px;
+    text-align: center;
+    color: var(--ljubicasta);
+}
+
+.centar {
+    text-align: center;
+}
+
+/* ---------- o burtonu ---------- */
+
+.o-burtonu {
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+}
+
+.o-burtonu figure {
+    flex: 0 0 260px;
+    margin: 0;
+    padding: 10px;
+    background-color: var(--panel);
+    border: 1px solid #33283d;
+    transform: rotate(-2deg);
+}
+
+.o-burtonu img {
+    filter: grayscale(50%);
+}
+
+.o-burtonu figcaption {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--siva);
+    text-align: center;
+}
+
+/* ---------- hronologija ---------- */
+
+.vremenska-linija {
+    max-width: 700px;
+    padding: 0 0 0 25px;
+    list-style: none;
+    border-left: 3px dashed var(--ljubicasta);
+}
+
+.vremenska-linija li {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.vremenska-linija li::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    background-color: var(--narandzasta);
+    border-radius: 50%;
+}
+
+.vremenska-linija span {
+    margin-right: 8px;
+    color: var(--narandzasta);
+    font-weight: 600;
+}
+
+/* ---------- 4. SELECT DROPDOWN MENI ---------- */
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.select-okvir {
+    position: relative;
+}
+
+.select-okvir select {
+    appearance: none;          /* sakrije defaultnu strelicu */
+    -webkit-appearance: none;
+    min-width: 200px;
+    padding: 10px 45px 10px 16px;
+    border: 2px solid var(--ljubicasta);
+    border-radius: 6px;
+    background-color: var(--panel);
+    color: var(--tekst);
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.select-okvir select:hover,
+.select-okvir select:focus {
+    border-color: var(--narandzasta);
+    box-shadow: 0 0 10px rgba(255, 138, 43, 0.35);
+    outline: none;
+}
+
+/* nasa strelica */
+.select-okvir::after {
+    content: "▼";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--narandzasta);
+    font-size: 12px;
+    pointer-events: none;      /* da klik prodje do selecta */
+    transition: transform 0.3s;
+}
+
+.select-okvir:focus-within::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+#broj-filmova {
+    flex-basis: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--siva);
+}
+
+/* ---------- kartice filmova ---------- */
+
+.filmovi {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.film {
+    padding: 18px;
+    background-color: var(--panel);
+    border-top: 4px solid var(--zelena);
+    border-radius: 6px;
+    transition: transform 0.3s;
+}
+
+.film:hover {
+    transform: translateY(-5px);
+}
+
+.film h3 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.film .godina {
+    margin: 2px 0 8px;
+    color: var(--zelena);
+    font-size: 14px;
+}
+
+.film p:last-child {
+    margin: 0;
+    font-size: 15px;
+    color: var(--siva);
+}
+
+/* klasu dodaje JavaScript kad film ne odgovara filteru */
+.film.sakriven {
+    display: none;
+}
+
+/* ---------- saradnici ---------- */
+
+.saradnici {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.saradnik {
+    padding: 20px;
+    text-align: center;
+    border: 1px dashed #4a3b58;
+    border-radius: 8px;
+}
+
+.saradnik .ikona {
+    font-size: 36px;
+}
+
+.saradnik h3 {
+    margin: 8px 0 4px;
+    color: var(--narandzasta);
+}
+
+.saradnik p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--siva);
+}
+
+/* ---------- citat ---------- */
+
+blockquote {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    padding: 20px 30px;
+    font-size: 24px;
+    font-style: italic;
+    text-align: center;
+    border-left: 4px solid var(--narandzasta);
+    border-right: 4px solid var(--narandzasta);
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--siva);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--siva);
+    border-top: 2px solid var(--ljubicasta);
+}
+
+/* =========================================================
+   MOBITEL
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .o-burtonu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .o-burtonu figure {
+        flex-basis: auto;
+        max-width: 260px;
+    }
+
+    .sekcija h2 {
+        font-size: 36px;
+    }
+}

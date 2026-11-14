@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Kursevi IPI - Kontakt</title>
+    <link rel="stylesheet" href="css/izgled.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="slike/logo-ipi.png" alt="Kursevi IPI"></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">O kursevima</a></li>
+                <li><a href="popis.html">Popis kurseva</a></li>
+                <li><a href="raspored.html">Raspored kurseva</a></li>
+                <li><a href="studentfunzone.html">Student fun zone</a></li>
+                <li><a href="kontakt.html" class="aktivan">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <article>
+        <h2>Kontakt</h2>
+
+        <p>Do IPI se može doći javnim gradskim prijevozom, odnosno taksijem i autobusom.</p>
+
+        <p>Naša adresa je:</p>
+        <p>
+            Sveučilišni računski centar<br>
+            Kulina bana br. 2 (Skver)<br>
+            Tuzla 75000<br>
+            Bosna i Hercegovina
+        </p>
+
+        <p>Telefon: <a href="tel:+38735258454">+387 35 258 454</a></p>
+        <p>E-mail: <a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p>
+
+        <h3>Pošaljite nam poruku</h3>
+
+        <form id="kontakt-forma" class="forma">
+            <div class="red">
+                <label for="ime">Ime i prezime *</label>
+                <input type="text" id="ime" name="ime" placeholder="npr. Amar Hodžić" required>
+            </div>
+
+            <div class="red">
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" name="email" placeholder="vas@email.com" required>
+            </div>
+
+            <div class="red">
+                <label for="telefon">Telefon</label>
+                <input type="tel" id="telefon" name="telefon" placeholder="061 123 456">
+            </div>
+
+            <div class="red">
+                <label for="kurs">Zanima me kurs</label>
+                <select id="kurs" name="kurs">
+                    <option value="">-- izaberite --</option>
+                    <option>Osnove računara (Windows)</option>
+                    <option>Obrada teksta (Word)</option>
+                    <option>Proračunske tablice (Excel)</option>
+                    <option>Uvod u HTML</option>
+                    <option>Uvod u CSS</option>
+                    <option>Osnove JavaScripta</option>
+                    <option>Nešto drugo</option>
+                </select>
+            </div>
+
+            <div class="red">
+                <label>Kako ste čuli za nas?</label>
+                <span class="opcije">
+                    <label><input type="radio" name="izvor" value="prijatelj"> preko prijatelja</label>
+                    <label><input type="radio" name="izvor" value="internet"> internet</label>
+                    <label><input type="radio" name="izvor" value="drugo"> drugo</label>
+                </span>
+            </div>
+
+            <div class="red">
+                <label for="poruka">Poruka *</label>
+                <textarea id="poruka" name="poruka" rows="6" placeholder="Vaša poruka..." required></textarea>
+            </div>
+
+            <div class="red">
+                <label class="saglasnost"><input type="checkbox" id="saglasnost" required> Slažem se da me kontaktirate na navedeni e-mail</label>
+            </div>
+
+            <button type="submit">Pošalji</button>
+            <button type="reset" class="dugme-sivo">Obriši</button>
+
+            <p id="poruka-poslana"></p>
+        </form>
+    </article>
+
+    <footer>
+        &copy; Internacionalna poslovno-informaciona akademija Tuzla
+    </footer>
+
+    <script>
+        // nemamo server pa samo pokazem poruku da je poslano
+        const forma = document.getElementById("kontakt-forma");
+
+        forma.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const ime = document.getElementById("ime").value;
+            document.getElementById("poruka-poslana").textContent = "Hvala " + ime + ", vaša poruka je poslana! Javit ćemo vam se uskoro.";
+            forma.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- html2pdf biblioteka (koristi html2canvas + jsPDF) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <!-- sve sto je unutar ovog diva ide u PDF -->
+    <div class="content" id="contentToConvert">
+        <h1>BINGO</h1>
+        <p class="uputa">Pronađi nekoga ko...</p>
+
+        <table>
+            <tr>
+                <td>Putovao je van zemlje</td>
+                <td>Letio je avionom</td>
+                <td>Ima više od troje braće i sestara</td>
+                <td>Ima pet automobila</td>
+                <td>Voli jesti kisele krastavce</td>
+            </tr>
+            <tr>
+                <td>Igra fudbal</td>
+                <td>Gledao je sve dijelove Harryja Pottera</td>
+                <td>Zna svirati gitaru</td>
+                <td>Napisao je svoju prvu web stranicu</td>
+                <td>Ne pije kafu</td>
+            </tr>
+            <tr>
+                <td>Rođen je u istom mjesecu kao ti</td>
+                <td>Ima mačku</td>
+                <td class="slobodno">SLOBODNO POLJE</td>
+                <td>Zna kuhati pitu</td>
+                <td>Bio je na moru ovog ljeta</td>
+            </tr>
+            <tr>
+                <td>Boji se visine</td>
+                <td>Igra šah</td>
+                <td>Ima mlađeg brata</td>
+                <td>Zna više od dva strana jezika</td>
+                <td>Voli matematiku</td>
+            </tr>
+            <tr>
+                <td>Nosi naočale</td>
+                <td>Ustaje prije 7 sati</td>
+                <td>Nikad nije bio na koncertu</td>
+                <td>Igra igrice svaki dan</td>
+                <td>Voli planinarenje</td>
+            </tr>
+        </table>
+
+        <p>Skupi 5 potpisa zaredom (vodoravno, okomito ili dijagonalno) - BINGO!</p>
+        <p>Svaka osoba može staviti inicijale na tvoj papir samo dva puta.</p>
+
+        <!-- data-html2canvas-ignore: dugme se nece vidjeti u PDF-u -->
+        <button onclick="generatePDF()" data-html2canvas-ignore="true">Preuzmi kao PDF</button>
+    </div>
+
+    <script>
+        function generatePDF() {
+            // element koji pretvaramo u PDF
+            const element = document.getElementById("contentToConvert");
+
+            const options = {
+                margin: 0.5,
+                filename: "Bingo.pdf",
+                image: { type: "jpeg", quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
+            };
+
+            // postavi opcije -> uzmi element -> snimi PDF
+            html2pdf().set(options).from(element).save();
+        }
+    </script>
+</body>
+</html>

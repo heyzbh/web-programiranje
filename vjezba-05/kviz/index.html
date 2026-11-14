@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kviz - HTML osnove</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="okvir">
+        <h1>Kviz</h1>
+        <p class="uvod">Provjeri koliko znaš o HTML-u i CSS-u.</p>
+        <p class="uvod">Kod pitanja sa kružićima je tačan samo jedan odgovor, a kod kvadratića može ih biti više.</p>
+
+        <form id="kviz">
+            <table>
+                <tr>
+                    <td>
+                        <h3>1. Kojim elementom se pravi najveći naslov na stranici?</h3>
+                        <label><input type="radio" name="q1" value="a"> &lt;h1&gt;</label>
+                        <label><input type="radio" name="q1" value="b"> &lt;h6&gt;</label>
+                        <label><input type="radio" name="q1" value="c"> &lt;head&gt;</label>
+                        <label><input type="radio" name="q1" value="d"> &lt;title&gt;</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>2. Koji elementi se koriste za pravljenje tabele?</h3>
+                        <label><input type="checkbox" name="q2" value="a"> &lt;tr&gt;</label>
+                        <label><input type="checkbox" name="q2" value="b"> &lt;td&gt;</label>
+                        <label><input type="checkbox" name="q2" value="c"> &lt;th&gt;</label>
+                        <label><input type="checkbox" name="q2" value="d"> &lt;tab&gt;</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>3. Koji atribut otvara link u novom prozoru?</h3>
+                        <label><input type="radio" name="q3" value="a"> href="_new"</label>
+                        <label><input type="radio" name="q3" value="b"> target="_blank"</label>
+                        <label><input type="radio" name="q3" value="c"> open="window"</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>4. Koji od ovih tipova postoje za &lt;input&gt; element?</h3>
+                        <label><input type="checkbox" name="q4" value="a"> radio</label>
+                        <label><input type="checkbox" name="q4" value="b"> checkbox</label>
+                        <label><input type="checkbox" name="q4" value="c"> slider</label>
+                        <label><input type="checkbox" name="q4" value="d"> text</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>5. Šta znači skraćenica CSS?</h3>
+                        <label><input type="radio" name="q5" value="a"> Computer Style Sheets</label>
+                        <label><input type="radio" name="q5" value="b"> Cascading Style Sheets</label>
+                        <label><input type="radio" name="q5" value="c"> Creative Style System</label>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="dugmad">
+                <button type="button" onclick="checkAnswers()">Provjeri odgovore</button>
+                <button type="button" class="sekundarno" onclick="tryAgain()">Pokušaj ponovno</button>
+            </div>
+
+            <p id="result"></p>
+        </form>
+    </div>
+
+    <script>
+        const total = 5;
+
+        // tacni odgovori za svako pitanje
+        const answers = {
+            q1: ["a"],
+            q2: ["a", "b", "c"],
+            q3: ["b"],
+            q4: ["a", "b", "d"],
+            q5: ["b"]
+        };
+
+        function checkAnswers() {
+            let score = 0;
+
+            for (let i = 1; i <= total; i++) {
+                const inputs = document.querySelectorAll(`input[name="q${i}"]`);
+
+                // uzmi samo oznacene i vrati njihove value ("a", "b"...)
+                const selected = Array.from(inputs)
+                    .filter(input => input.checked)
+                    .map(input => input.value);
+
+                const tacno = answers[`q${i}`];
+
+                // tacno je samo ako je oznaceno isto toliko odgovora i svi su na listi tacnih
+                const pogodio = selected.length === tacno.length &&
+                                selected.every(val => tacno.includes(val));
+
+                if (pogodio) {
+                    score++;
+                }
+
+                // oboji red pitanja zeleno ili crveno
+                const red = inputs[0].closest("tr");
+                red.classList.remove("tacno", "netacno");
+                red.classList.add(pogodio ? "tacno" : "netacno");
+            }
+
+            const rezultat = document.getElementById("result");
+            rezultat.textContent = `Osvojili ste ${score} od ${total} poena!`;
+            rezultat.className = score === total ? "sve-tacno" : "";
+        }
+
+        // Pokusaj ponovno: obrisi odgovore, rezultat i boje, pa se vrati na vrh
+        function tryAgain() {
+            document.getElementById("kviz").reset();
+
+            const rezultat = document.getElementById("result");
+            rezultat.textContent = "";
+            rezultat.className = "";
+
+            document.querySelectorAll("tr").forEach(red => red.classList.remove("tacno", "netacno"));
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>

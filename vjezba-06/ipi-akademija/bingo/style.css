@@ -1,0 +1,47 @@
+#contentToConvert {
+    text-align: center;
+}
+
+#contentToConvert h2 {
+    border: none;
+    font-size: 38px;
+    letter-spacing: 10px;
+    color: #1d4f91;
+}
+
+.uputa {
+    font-style: italic;
+    color: #666;
+}
+
+.bingo-tabela {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.bingo-tabela td {
+    height: 90px;
+    padding: 8px;
+    border: 2px solid #12345f;
+    font-size: 13px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.bingo-tabela td:hover {
+    background: #fffaf0;
+}
+
+/* klik na polje ga oznaci */
+.bingo-tabela td.oznaceno {
+    background: #c9f0c0;
+    text-decoration: line-through;
+}
+
+.bingo-tabela .slobodno {
+    background: #f2a900;
+    color: #12345f;
+    font-weight: bold;
+}

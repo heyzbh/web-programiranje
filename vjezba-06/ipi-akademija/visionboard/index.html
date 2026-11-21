@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Board | IPI Akademija</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/stil.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="gornja-traka">
+        <span>📞 +387 35 258 454</span>
+        <span>✉ info@ipi-akademija.ba</span>
+        <span>📍 Kulina bana br. 2, Tuzla</span>
+    </div>
+
+    <header class="zaglavlje">
+        <a href="../index.html"><img src="../slike/logo-ipi.png" alt="Kursevi IPI"></a>
+    </header>
+
+    <nav class="meni">
+        <ul>
+            <li><a href="../index.html">O kursevima</a></li>
+            <li><a href="../popis.html">Popis kurseva</a></li>
+            <li><a href="../raspored.html">Raspored kurseva</a></li>
+            <li class="ima-podmeni">
+                <a href="../studentfunzone.html" class="aktivan">Student Fun Zone ▾</a>
+                <ul class="podmeni">
+                    <li><a href="../bingo/index.html">🎲 Bingo</a></li>
+                    <li><a href="../kviz/index.html">❓ Kviz</a></li>
+                    <li><a href="../whiteboard/index.html">✏️ Interaktivni Whiteboard</a></li>
+                    <li><a href="../visionboard/index.html">📌 Vision Board</a></li>
+                    <li><a href="../kanban/index1.html">🗂️ Kanban ploča</a></li>
+                </ul>
+            </li>
+            <li><a href="../kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <main class="sadrzaj">
+        <h2>📌 Vision Board</h2>
+
+        <div class="vision">
+            <div class="toolbar">
+                <button id="addNoteBtn">+ Post It</button>
+                <button id="addImageBtn">+ Slika</button>
+                <button id="addQuoteBtn">+ Citat</button>
+                <button id="saveBtn">💾 Snimi</button>
+                <button id="clearBtn">🗑️ Očisti ploču</button>
+            </div>
+
+            <div id="board"></div>
+            <p class="napomena">Papiriće i citate možeš pomjerati mišem i pisati po njima. Pređi mišem preko stavke da je obrišeš (📌).</p>
+        </div>
+    </main>
+
+    <footer>
+        Web programiranje 2026 &copy; Internacionalna poslovno-informaciona akademija Tuzla
+    </footer>
+    <script src="javascript.js"></script>
+</body>
+</html>

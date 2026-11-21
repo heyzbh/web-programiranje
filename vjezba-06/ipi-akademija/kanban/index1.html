@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban ploča | IPI Akademija</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/stil.css">
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <div class="gornja-traka">
+        <span>📞 +387 35 258 454</span>
+        <span>✉ info@ipi-akademija.ba</span>
+        <span>📍 Kulina bana br. 2, Tuzla</span>
+    </div>
+
+    <header class="zaglavlje">
+        <a href="../index.html"><img src="../slike/logo-ipi.png" alt="Kursevi IPI"></a>
+    </header>
+
+    <nav class="meni">
+        <ul>
+            <li><a href="../index.html">O kursevima</a></li>
+            <li><a href="../popis.html">Popis kurseva</a></li>
+            <li><a href="../raspored.html">Raspored kurseva</a></li>
+            <li class="ima-podmeni">
+                <a href="../studentfunzone.html" class="aktivan">Student Fun Zone ▾</a>
+                <ul class="podmeni">
+                    <li><a href="../bingo/index.html">🎲 Bingo</a></li>
+                    <li><a href="../kviz/index.html">❓ Kviz</a></li>
+                    <li><a href="../whiteboard/index.html">✏️ Interaktivni Whiteboard</a></li>
+                    <li><a href="../visionboard/index.html">📌 Vision Board</a></li>
+                    <li><a href="../kanban/index1.html">🗂️ Kanban ploča</a></li>
+                </ul>
+            </li>
+            <li><a href="../kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <main class="sadrzaj">
+        <h2>🗂️ Kanban ploča</h2>
+
+        <div class="kanban">
+            <div class="buttons">
+                <button id="addTaskBtn">+ Dodaj zadatak</button>
+                <button id="saveBoardBtn">Snimi kao PNG</button>
+                <button id="clearBoardBtn">Očisti ploču</button>
+            </div>
+
+            <div id="taskModal" class="modal">
+                <div class="modal-content">
+                    <h3>Dodaj zadatak</h3>
+                    <input type="text" id="taskInput" placeholder="Vaš zadatak...">
+                    <div class="modal-buttons">
+                        <button id="modalAdd">Dodaj</button>
+                        <button id="modalCancel">Poništi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="clearModal" class="modal">
+                <div class="modal-content">
+                    <h3>Očisti cijelu ploču?</h3>
+                    <p>Ova se radnja ne može poništiti.</p>
+                    <div class="modal-buttons">
+                        <button id="clearYes">Očisti</button>
+                        <button id="clearNo">Poništi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="board" id="ploca">
+                <div class="column" data-status="todo">
+                    <h2>To Do <span class="broj">0</span></h2>
+                    <div class="taskList"></div>
+                </div>
+
+                <div class="column" data-status="progress">
+                    <h2>In Progress <span class="broj">0</span></h2>
+                    <div class="taskList"></div>
+                </div>
+
+                <div class="column" data-status="done">
+                    <h2>Done <span class="broj">0</span></h2>
+                    <div class="taskList"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Web programiranje 2026 &copy; Internacionalna poslovno-informaciona akademija Tuzla
+    </footer>
+    <script src="javascript1.js"></script>
+</body>
+</html>

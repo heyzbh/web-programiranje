@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktivni Whiteboard | IPI Akademija</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/stil.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="gornja-traka">
+        <span>📞 +387 35 258 454</span>
+        <span>✉ info@ipi-akademija.ba</span>
+        <span>📍 Kulina bana br. 2, Tuzla</span>
+    </div>
+
+    <header class="zaglavlje">
+        <a href="../index.html"><img src="../slike/logo-ipi.png" alt="Kursevi IPI"></a>
+    </header>
+
+    <nav class="meni">
+        <ul>
+            <li><a href="../index.html">O kursevima</a></li>
+            <li><a href="../popis.html">Popis kurseva</a></li>
+            <li><a href="../raspored.html">Raspored kurseva</a></li>
+            <li class="ima-podmeni">
+                <a href="../studentfunzone.html" class="aktivan">Student Fun Zone ▾</a>
+                <ul class="podmeni">
+                    <li><a href="../bingo/index.html">🎲 Bingo</a></li>
+                    <li><a href="../kviz/index.html">❓ Kviz</a></li>
+                    <li><a href="../whiteboard/index.html">✏️ Interaktivni Whiteboard</a></li>
+                    <li><a href="../visionboard/index.html">📌 Vision Board</a></li>
+                    <li><a href="../kanban/index1.html">🗂️ Kanban ploča</a></li>
+                </ul>
+            </li>
+            <li><a href="../kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <main class="sadrzaj">
+        <h2>✏️ Interaktivni Whiteboard</h2>
+
+        <div class="whiteboard">
+            <div class="toolbar">
+                <label for="colorPicker">Boja:</label>
+                <input type="color" id="colorPicker" value="#1d4f91">
+
+                <div class="boje">
+                    <button class="boja" data-boja="#000000" title="crna"></button>
+                    <button class="boja" data-boja="#d9534f" title="crvena"></button>
+                    <button class="boja" data-boja="#3c9a3c" title="zelena"></button>
+                    <button class="boja" data-boja="#f2a900" title="žuta"></button>
+                    <button class="boja" data-boja="#8e44ad" title="ljubičasta"></button>
+                    <button class="boja" data-boja="#ffffff" title="bijela"></button>
+                </div>
+
+                <label for="brushSize">Četka:</label>
+                <input type="range" id="brushSize" min="1" max="30" value="4">
+                <span id="velicinaTekst">4</span>
+
+                <label for="pozadina">Pozadina:</label>
+                <select id="pozadina">
+                    <option value="#ffffff">bijela</option>
+                    <option value="#2f4f3a">školska ploča</option>
+                    <option value="#fff8dc">papir</option>
+                    <option value="#12345f">IPI plava</option>
+                </select>
+
+                <button id="eraserBtn" class="alat">Briši</button>
+                <button id="clearBtn" class="alat">Čista ploča</button>
+                <button id="saveBtn" class="alat">Snimi PNG</button>
+                <button id="pdfBtn" class="alat">Snimi PDF</button>
+            </div>
+
+            <canvas id="board" width="900" height="500"></canvas>
+            <p class="napomena">Crtaj mišem ili prstom (na mobitelu). Gumica briše bojom pozadine.</p>
+        </div>
+    </main>
+
+    <footer>
+        Web programiranje 2026 &copy; Internacionalna poslovno-informaciona akademija Tuzla
+    </footer>
+    <script src="javascript.js"></script>
+</body>
+</html>

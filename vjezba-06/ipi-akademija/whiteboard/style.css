@@ -1,0 +1,83 @@
+.whiteboard {
+    text-align: center;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: #f6f8fb;
+    border: 1px solid #dce3ee;
+    border-radius: 10px;
+}
+
+.toolbar label {
+    font-size: 13px;
+    color: #444;
+}
+
+.boje {
+    display: flex;
+    gap: 5px;
+}
+
+.boja {
+    width: 24px;
+    height: 24px;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #aaa;
+    cursor: pointer;
+    padding: 0;
+}
+
+.boja.izabrana {
+    box-shadow: 0 0 0 2px #1d4f91;
+}
+
+#velicinaTekst {
+    display: inline-block;
+    width: 24px;
+    font-weight: bold;
+}
+
+.toolbar button.alat {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #1d4f91;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.toolbar button.alat:hover {
+    background: #12345f;
+}
+
+#eraserBtn.ukljucen {
+    background: #f2a900;
+    color: #12345f;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+    background: white;
+    border: 3px solid #12345f;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    touch-action: none;
+    max-width: 100%;
+    cursor: url("marker.png") 0 30, auto;
+}
+
+.napomena {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #777;
+}

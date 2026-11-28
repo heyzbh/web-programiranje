@@ -1,0 +1,138 @@
+body {
+  margin: 0;
+  background: #f1f4f8;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #333;
+}
+
+.header {
+  background: #1d4f91;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: #cfd8e6;
+}
+
+.sadrzaj {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 15px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 20px;
+}
+
+.kartica {
+  background: white;
+  border-radius: 10px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  border-top: 4px solid #f2a900;
+}
+
+.kartica h2 {
+  margin-top: 0;
+  font-size: 18px;
+  color: #1d4f91;
+}
+
+button {
+  margin: 3px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 5px;
+  background: #1d4f91;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #12345f;
+}
+
+button.mali {
+  background: none;
+  color: #c0392b;
+  font-size: 15px;
+}
+
+input,
+select {
+  padding: 6px;
+  margin: 3px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+.veliki-broj {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 5px 0;
+  color: #12345f;
+}
+
+.upozorenje {
+  color: #c0392b;
+}
+
+.studenti {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.student {
+  padding: 10px;
+  background: #f6f8fb;
+  border-radius: 8px;
+}
+
+.student h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.student p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.odlikas {
+  background: #fff6dd;
+}
+
+.znacka {
+  font-size: 12px;
+}
+
+.predmeti {
+  list-style: none;
+  padding: 0;
+}
+
+.predmeti li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.polozen label {
+  text-decoration: line-through;
+  color: #3c9a3c;
+}
+
+.footer {
+  text-align: center;
+  padding: 15px;
+  color: #777;
+  font-size: 13px;
+}

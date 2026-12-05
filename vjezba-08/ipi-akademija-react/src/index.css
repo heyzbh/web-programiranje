@@ -1,0 +1,488 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #333;
+  background: #f4f6f9;
+}
+
+a {
+  color: #1d4f91;
+}
+
+img {
+  max-width: 100%;
+}
+
+.okvir {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.dugme {
+  display: inline-block;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 5px;
+  background: #1d4f91;
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dugme:hover {
+  background: #12345f;
+}
+
+.dugme-sivo {
+  background: #888;
+}
+
+.dugme-zuto {
+  background: #f2a900;
+  color: #12345f;
+  font-weight: bold;
+}
+
+/* ---------- topbar ---------- */
+.topbar {
+  background: #12345f;
+  color: #cfd8e6;
+  font-size: 12px;
+}
+
+.topbar-unutra {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.topbar a {
+  color: #cfd8e6;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+.topbar a:hover {
+  color: #f2a900;
+}
+
+/* ---------- navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+  border-bottom: 4px solid #f2a900;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-unutra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.logo {
+  height: 55px;
+  display: block;
+}
+
+.meni a {
+  margin-left: 5px;
+  padding: 8px 14px;
+  color: #12345f;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.meni a:hover {
+  background: #eef1f5;
+}
+
+/* NavLink sam dodaje klasu active */
+.meni a.active {
+  background: #1d4f91;
+  color: white;
+}
+
+.hamburger {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  background: url("/images/header-bg.jpg") center / cover;
+  color: white;
+}
+
+.hero-unutra {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  margin-top: 0;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero img {
+  width: 380px;
+}
+
+/* ---------- pocetna ---------- */
+.glavni {
+  min-height: 400px;
+}
+
+.pocetna {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 30px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+h2 {
+  color: #1d4f91;
+}
+
+.novosti {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.novost {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.novost img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.novost-tekst {
+  padding: 12px 15px;
+}
+
+.novost-tekst small {
+  color: #888;
+}
+
+.novost-tekst h3 {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.linkovi {
+  background: white;
+  padding: 0 20px 15px;
+  border-radius: 8px;
+  border-top: 4px solid #1d4f91;
+  align-self: start;
+}
+
+.linkovi li {
+  margin-bottom: 10px;
+}
+
+/* ---------- ostale stranice ---------- */
+.stranica {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.dvije-kolone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.dokumenti {
+  list-style: none;
+  padding: 0;
+}
+
+.dokumenti li {
+  background: white;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-left: 4px solid #f2a900;
+  border-radius: 4px;
+}
+
+.novost-detalji img {
+  display: block;
+  max-width: 500px;
+  margin: 15px 0;
+  border-radius: 8px;
+}
+
+/* ---------- kalendar ---------- */
+.kalendar {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.kalendar-vrh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kalendar-vrh h3 {
+  margin: 0;
+}
+
+.kalendar-vrh button {
+  border: none;
+  background: #1d4f91;
+  color: white;
+  font-size: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.kalendar-mreza {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.dan-naziv {
+  text-align: center;
+  font-weight: bold;
+  font-size: 12px;
+  color: #666;
+}
+
+.dan {
+  padding: 8px 0;
+  text-align: center;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.dan.prazan {
+  border: none;
+}
+
+.dan.danas {
+  outline: 2px solid #12345f;
+  font-weight: bold;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.legenda i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+/* ---------- kontakt ---------- */
+.osoba {
+  background: white;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+.forma label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.forma input,
+.forma select,
+.forma textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.forma small {
+  display: block;
+  margin-bottom: 10px;
+  color: #888;
+}
+
+.greska {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.forma-hvala {
+  background: #e3f4e1;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.mapa {
+  width: 100%;
+  height: 320px;
+  margin-top: 30px;
+  border: 0;
+  border-radius: 8px;
+}
+
+.nema {
+  text-align: center;
+}
+
+.nema h1 {
+  font-size: 80px;
+  margin: 0;
+  color: #1d4f91;
+}
+
+/* ---------- banner, partneri, footer ---------- */
+.banner {
+  background: #1d4f91;
+  color: white;
+  text-align: center;
+  padding: 35px 0;
+}
+
+.banner h2 {
+  color: white;
+  margin-top: 0;
+}
+
+.partneri {
+  padding-top: 20px;
+  padding-bottom: 30px;
+  text-align: center;
+}
+
+.partneri-red {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.partneri-red img {
+  height: 60px;
+  filter: grayscale(100%);
+  opacity: 0.7;
+}
+
+.partneri-red img:hover {
+  filter: none;
+  opacity: 1;
+}
+
+.footer {
+  background: #12345f;
+  color: #cfd8e6;
+  font-size: 14px;
+}
+
+.footer-kolone {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-top: 25px;
+}
+
+.footer h4 {
+  color: #f2a900;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #cfd8e6;
+}
+
+.copy {
+  text-align: center;
+  padding: 15px;
+  margin-top: 15px !important;
+  border-top: 1px solid #2a4a78;
+}
+
+/* ---------- mobitel ---------- */
+@media (max-width: 800px) {
+  .hamburger {
+    display: block;
+  }
+
+  .meni {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .meni.otvoren {
+    display: block;
+  }
+
+  .meni a {
+    display: block;
+    margin: 0 0 5px;
+  }
+
+  .hero-unutra,
+  .pocetna,
+  .dvije-kolone,
+  .footer-kolone {
+    display: block;
+  }
+
+  .hero img {
+    width: 100%;
+  }
+}

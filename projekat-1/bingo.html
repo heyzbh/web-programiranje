@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo | IPI Akademija</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/stil.css">
+    <link rel="stylesheet" href="css/bingo.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="top-bar">
+        <span>Tel: +387 35 258 454</span>
+        <span>info@ipi-akademija.ba</span>
+        <span>Kulina bana br. 2, Tuzla</span>
+    </div>
+
+    <header class="header">
+        <a href="index.html"><img src="slike/logo-ipi.png" alt="Kursevi IPI"></a>
+    </header>
+
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+            <li class="has-submenu">
+                <a href="studentfunzone.html" class="active">Student Fun Zone ▾</a>
+                <ul class="submenu">
+                    <li><a href="bingo.html" class="active">Bingo</a></li>
+                    <li><a href="kviz.html">Kviz</a></li>
+                    <li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+                    <li><a href="visionboard.html">Vision Board</a></li>
+                    <li><a href="kanban.html">Kanban ploča</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <div id="contentToConvert">
+            <h2>BINGO</h2>
+            <p class="uputa">Pronađi nekoga ko... (klikni na polje kad skupiš potpis)</p>
+
+            <table class="bingo-tabela">
+                <tr>
+                    <td>Putovao je van zemlje</td>
+                    <td>Letio je avionom</td>
+                    <td>Ima više od troje braće i sestara</td>
+                    <td>Ima pet automobila</td>
+                    <td>Voli jesti kisele krastavce</td>
+                </tr>
+                <tr>
+                    <td>Igra fudbal</td>
+                    <td>Gledao je sve dijelove Harryja Pottera</td>
+                    <td>Zna svirati gitaru</td>
+                    <td>Napisao je svoju prvu web stranicu</td>
+                    <td>Ne pije kafu</td>
+                </tr>
+                <tr>
+                    <td>Rođen je u istom mjesecu kao ti</td>
+                    <td>Ima mačku</td>
+                    <td class="slobodno">SLOBODNO POLJE</td>
+                    <td>Zna kuhati pitu</td>
+                    <td>Bio je na moru ovog ljeta</td>
+                </tr>
+                <tr>
+                    <td>Boji se visine</td>
+                    <td>Igra šah</td>
+                    <td>Ima mlađeg brata</td>
+                    <td>Zna više od dva strana jezika</td>
+                    <td>Voli matematiku</td>
+                </tr>
+                <tr>
+                    <td>Nosi naočale</td>
+                    <td>Ustaje prije 7 sati</td>
+                    <td>Nikad nije bio na koncertu</td>
+                    <td>Igra igrice svaki dan</td>
+                    <td>Voli planinarenje</td>
+                </tr>
+            </table>
+
+            <p>Skupi 5 potpisa zaredom (vodoravno, okomito ili dijagonalno) - BINGO!</p>
+            <p>Svaka osoba može staviti inicijale na tvoj papir samo dva puta.</p>
+
+            <button class="dugme" id="pdfBtn" data-html2canvas-ignore="true">Snimi kao PDF</button>
+        </div>
+    </main>
+
+    <div class="autor">
+        <div class="autor-jezicak">Izrada sajta</div>
+        <div class="autor-kartica">
+            <img src="slike/autor.jpg" alt="Hazim Tulumović">
+            <div>
+                <b>Hazim Tulumović</b>
+                <p>Trebate podršku ili imate pitanje o sajtu? Kontaktirajte developera koji je izradio ovaj sajt.</p>
+                <a href="https://www.hazimtulumovic.com" target="_blank">www.hazimtulumovic.com</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Web programiranje 2026 &copy; Internacionalna poslovno-informaciona akademija Tuzla</p>
+        <p>Sajt izradio Hazim Tulumović, <a href="https://www.hazimtulumovic.com" target="_blank">www.hazimtulumovic.com</a></p>
+    </footer>
+    <script src="js/sajt.js"></script>
+    <script src="js/bingo.js"></script>
+</body>
+</html>

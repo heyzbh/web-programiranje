@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kviz | IPI Akademija</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/stil.css">
+    <link rel="stylesheet" href="css/kviz.css">
+</head>
+<body>
+    <div class="top-bar">
+        <span>Tel: +387 35 258 454</span>
+        <span>info@ipi-akademija.ba</span>
+        <span>Kulina bana br. 2, Tuzla</span>
+    </div>
+
+    <header class="header">
+        <a href="index.html"><img src="slike/logo-ipi.png" alt="Kursevi IPI"></a>
+    </header>
+
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html">O kursevima</a></li>
+            <li><a href="popis.html">Popis kurseva</a></li>
+            <li><a href="raspored.html">Raspored kurseva</a></li>
+            <li class="has-submenu">
+                <a href="studentfunzone.html" class="active">Student Fun Zone ▾</a>
+                <ul class="submenu">
+                    <li><a href="bingo.html">Bingo</a></li>
+                    <li><a href="kviz.html" class="active">Kviz</a></li>
+                    <li><a href="whiteboard.html">Interaktivni Whiteboard</a></li>
+                    <li><a href="visionboard.html">Vision Board</a></li>
+                    <li><a href="kanban.html">Kanban ploča</a></li>
+                    <li><a href="akvarijum.html">Akvarijum</a></li>
+                </ul>
+            </li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h2>Kviz</h2>
+        <p>Kod pitanja sa kružićima je tačan samo jedan odgovor, a kod kvadratića može ih biti više.</p>
+
+        <form id="kviz">
+            <table class="kviz-tabela">
+                <tr>
+                    <td>
+                        <h3>1. Kojim elementom se pravi najveći naslov na stranici?</h3>
+                        <label><input type="radio" name="q1" value="a"> &lt;h1&gt;</label>
+                        <label><input type="radio" name="q1" value="b"> &lt;h6&gt;</label>
+                        <label><input type="radio" name="q1" value="c"> &lt;head&gt;</label>
+                        <label><input type="radio" name="q1" value="d"> &lt;title&gt;</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>2. Koji elementi se koriste za pravljenje tabele?</h3>
+                        <label><input type="checkbox" name="q2" value="a"> &lt;tr&gt;</label>
+                        <label><input type="checkbox" name="q2" value="b"> &lt;td&gt;</label>
+                        <label><input type="checkbox" name="q2" value="c"> &lt;th&gt;</label>
+                        <label><input type="checkbox" name="q2" value="d"> &lt;tab&gt;</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>3. Koji atribut otvara link u novom prozoru?</h3>
+                        <label><input type="radio" name="q3" value="a"> href="_new"</label>
+                        <label><input type="radio" name="q3" value="b"> target="_blank"</label>
+                        <label><input type="radio" name="q3" value="c"> open="window"</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>4. Koji od ovih tipova postoje za &lt;input&gt; element?</h3>
+                        <label><input type="checkbox" name="q4" value="a"> radio</label>
+                        <label><input type="checkbox" name="q4" value="b"> checkbox</label>
+                        <label><input type="checkbox" name="q4" value="c"> slider</label>
+                        <label><input type="checkbox" name="q4" value="d"> text</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <h3>5. Šta znači skraćenica CSS?</h3>
+                        <label><input type="radio" name="q5" value="a"> Computer Style Sheets</label>
+                        <label><input type="radio" name="q5" value="b"> Cascading Style Sheets</label>
+                        <label><input type="radio" name="q5" value="c"> Creative Style System</label>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="kviz-dugmad">
+                <button type="button" class="dugme" id="provjeriBtn">Provjeri odgovore</button>
+                <button type="button" class="dugme dugme-sivo" id="ponovoBtn">Pokušaj ponovno</button>
+            </div>
+
+            <p id="result"></p>
+        </form>
+    </main>
+
+    <div class="autor">
+        <div class="autor-jezicak">Izrada sajta</div>
+        <div class="autor-kartica">
+            <img src="slike/autor.jpg" alt="Hazim Tulumović">
+            <div>
+                <b>Hazim Tulumović</b>
+                <p>Trebate podršku ili imate pitanje o sajtu? Kontaktirajte developera koji je izradio ovaj sajt.</p>
+                <a href="https://www.hazimtulumovic.com" target="_blank">www.hazimtulumovic.com</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Web programiranje 2026 &copy; Internacionalna poslovno-informaciona akademija Tuzla</p>
+        <p>Sajt izradio Hazim Tulumović, <a href="https://www.hazimtulumovic.com" target="_blank">www.hazimtulumovic.com</a></p>
+    </footer>
+    <script src="js/kviz.js"></script>
+</body>
+</html>

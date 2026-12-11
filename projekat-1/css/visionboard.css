@@ -1,0 +1,120 @@
+.vision {
+    text-align: center;
+}
+
+.vision .toolbar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    background: #f6f8fb;
+    border: 1px solid #dce3ee;
+    border-radius: 10px;
+}
+
+.toolbar button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #8b5e3c;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background: #6b4429;
+}
+
+.toolbar #clearBtn {
+    background: #b3261e;
+}
+
+/* pluto ploca */
+#board {
+    position: relative;
+    height: 560px;
+    background-color: #c79a63;
+    background-image:
+        radial-gradient(#a87a45 15%, transparent 16%),
+        radial-gradient(#ddb887 12%, transparent 13%);
+    background-size: 18px 18px, 26px 26px;
+    background-position: 0 0, 9px 13px;
+    border: 10px solid #8b5e3c;
+    border-radius: 10px;
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    text-align: left;
+}
+
+.note, .quote, .pinned-img {
+    position: absolute;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* boje papirica */
+.note.color1 { background: #fff38a; }
+.note.color2 { background: #ffb6c8; }
+.note.color3 { background: #b8ecff; }
+.note.color4 { background: #c8f7a6; }
+.note.color5 { background: #ffd59e; }
+.note.color6 { background: #e3c8ff; }
+
+.note[contenteditable="true"] {
+    outline: none;
+    min-width: 110px;
+    min-height: 70px;
+    max-width: 180px;
+    font-family: "Comic Sans MS", "Segoe Print", cursive;
+    font-size: 14px;
+}
+
+.quote {
+    width: 200px;
+    background: white;
+    color: #333;
+    font-style: italic;
+    outline: none;
+}
+
+.pinned-img {
+    background: white;
+    padding: 6px;
+}
+
+.pinned-img img {
+    display: block;
+    width: 120px;
+    height: auto;
+}
+
+/* pin za brisanje, vidi se tek na hover */
+.delete-btn {
+    position: absolute;
+    top: -10px;
+    right: -6px;
+    background: none !important;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.note:hover .delete-btn,
+.quote:hover .delete-btn,
+.pinned-img:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    transform: scale(1.3);
+}
+

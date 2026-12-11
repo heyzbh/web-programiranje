@@ -1,0 +1,26 @@
+.whiteboard {
+    text-align: center;
+}
+
+#velicinaTekst {
+    display: inline-block;
+    width: 24px;
+    font-weight: bold;
+}
+
+#eraserBtn.ukljucen {
+    background: #12345f;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+    background: white;
+    border: 3px solid #12345f;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    touch-action: none;
+    max-width: 100%;
+    height: auto;
+    cursor: url("../slike/marker.png") 0 30, auto;
+}

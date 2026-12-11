@@ -1,0 +1,106 @@
+.kanban {
+    text-align: center;
+}
+
+.buttons {
+    margin-bottom: 15px;
+}
+
+.buttons button {
+    padding: 9px 18px;
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    background: #1d4f91;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.buttons button:hover {
+    background: #12345f;
+}
+
+.board {
+    display: flex;
+    gap: 15px;
+    padding: 10px;
+    background: #eef1f5;
+    border-radius: 10px;
+}
+
+.column {
+    flex: 1;
+    padding: 10px;
+    background: white;
+    border-radius: 10px;
+    border-top: 6px solid #999;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.column[data-status="todo"] { border-top-color: #d9534f; }
+.column[data-status="progress"] { border-top-color: #3a71d8; }
+.column[data-status="done"] { border-top-color: #3c9a3c; }
+
+.column h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+}
+
+.broj {
+    display: inline-block;
+    min-width: 22px;
+    padding: 0 6px;
+    background: #eef1f5;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.taskList {
+    min-height: 220px;
+}
+
+.task {
+    position: relative;
+    margin: 10px 0;
+    padding: 10px 25px 10px 10px;
+    background: #fff7a8;
+    border-radius: 6px;
+    text-align: left;
+    font-weight: bold;
+    cursor: grab;
+    user-select: none;
+}
+
+.column[data-status="progress"] .task { background: #dbe7fb; }
+.column[data-status="done"] .task { background: #c9f0c0; text-decoration: line-through; }
+
+.task:active {
+    cursor: grabbing;
+}
+
+.task .obrisi {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    border: none;
+    background: none;
+    color: #b3261e;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+}
+
+@media (max-width: 700px) {
+    .board {
+        flex-direction: column;
+    }
+}
+
+#clearYes {
+    background: #b3261e;
+}

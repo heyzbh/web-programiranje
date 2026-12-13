@@ -1,0 +1,496 @@
+/* IPI Akademija - stil za cijeli sajt */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2b2f36;
+    /* pozadina kao papir na kockice */
+    background-color: #eef1f5;
+    background-image:
+        linear-gradient(#dfe5ee 1px, transparent 1px),
+        linear-gradient(90deg, #dfe5ee 1px, transparent 1px);
+    background-size: 24px 24px;
+    /* da footer bude na dnu */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: #1d4f91;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: #12345f;
+}
+
+:focus-visible {
+    outline: 2px solid #3a71d8;
+    outline-offset: 2px;
+}
+
+/* top bar */
+.top-bar {
+    background-color: #12345f;
+    color: #cfd8e6;
+    font-size: 13px;
+    text-align: right;
+    padding: 6px 30px;
+}
+
+.top-bar span {
+    margin-left: 24px;
+}
+
+/* header sa logom */
+.header {
+    background-color: white;
+    padding: 15px 30px;
+}
+
+.header img {
+    display: block;
+    max-width: 100%;
+}
+
+/* menu */
+.menu {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #1d4f91;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 20px;
+}
+
+.menu > ul > li {
+    display: inline-block;
+    position: relative;
+}
+
+.menu a {
+    display: block;
+    padding: 13px 18px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+/* hover kao na ipi-akademija.ba */
+.menu a:hover {
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.menu a.active {
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+/* padajuci podmeni za Student Fun Zone */
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    padding: 0 !important;
+    background-color: #1d4f91;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.has-submenu:hover .submenu,
+.has-submenu:focus-within .submenu {
+    display: block;
+}
+
+.submenu a {
+    font-weight: normal;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* glavni dio */
+.content {
+    width: calc(100% - 20px);
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px 35px 40px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: auto;
+}
+
+.content h2 {
+    margin-top: 0;
+    color: #1d4f91;
+    border-bottom: 1px solid #dce3ee;
+    padding-bottom: 8px;
+}
+
+.content h3 {
+    color: #12345f;
+}
+
+.slika-desno {
+    float: right;
+    max-width: 45%;
+    margin: 0 0 15px 25px;
+    padding: 4px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+/* kartice na student fun zone */
+.igre {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 15px;
+}
+
+.igra {
+    padding: 18px 20px;
+    background-color: #f6f8fb;
+    border: 2px solid #dce3ee;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #2b2f36;
+}
+
+.igra:hover {
+    border-color: #1d4f91;
+    color: #2b2f36;
+}
+
+.igra b {
+    display: block;
+    margin-bottom: 4px;
+    color: #1d4f91;
+    font-size: 17px;
+}
+
+/* kontakt forma */
+.forma {
+    max-width: 520px;
+    padding: 20px 25px;
+    background-color: #f6f8fb;
+    border-radius: 8px;
+}
+
+.forma .red {
+    margin-bottom: 14px;
+}
+
+.forma label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.forma input[type="text"],
+.forma input[type="email"],
+.forma input[type="tel"],
+.forma select,
+.forma textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.forma input:focus,
+.forma select:focus,
+.forma textarea:focus {
+    border-color: #1d4f91;
+    outline: none;
+}
+
+.forma .opcije label,
+.forma .saglasnost {
+    display: inline-block;
+    margin-right: 12px;
+    font-weight: normal;
+}
+
+/* dugmad na cijelom sajtu */
+.dugme {
+    padding: 9px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #1d4f91;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dugme:hover {
+    background-color: #12345f;
+}
+
+.dugme-sivo {
+    background-color: #888;
+}
+
+#poruka-poslana {
+    color: green;
+    font-weight: bold;
+}
+
+/* traka sa alatima (Whiteboard i Akvarijum) */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: #f6f8fb;
+    border: 1px solid #dce3ee;
+    border-radius: 10px;
+}
+
+.toolbar label {
+    font-size: 14px;
+    color: #444;
+}
+
+.toolbar button.alat {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #1d4f91;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.toolbar button.alat:hover {
+    background: #12345f;
+}
+
+.boje {
+    display: flex;
+    gap: 5px;
+}
+
+.boja {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #aaa;
+    cursor: pointer;
+}
+
+.boja.izabrana {
+    box-shadow: 0 0 0 2px #1d4f91;
+}
+
+.napomena {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* pop-up (Kanban i slanje mailom) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    width: 340px;
+    max-width: calc(100% - 30px);
+    margin: 15vh auto 0;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    color: #12345f;
+}
+
+.modal-content p {
+    color: #555;
+    font-size: 14px;
+}
+
+.modal-content input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.modal-buttons {
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    padding: 9px 18px;
+    margin: 4px;
+    border: none;
+    border-radius: 6px;
+    background: #1d4f91;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.modal-buttons button:hover {
+    background: #12345f;
+}
+
+.modal-buttons .ponisti {
+    background: #888;
+}
+
+/* kartica autora */
+.autor {
+    position: fixed;
+    right: 0;
+    top: 45%;
+    z-index: 200;
+    display: flex;
+    align-items: stretch;
+    transform: translateX(290px);
+    transition: transform 0.3s;
+}
+
+.autor:hover,
+.autor:focus-within {
+    transform: translateX(0);
+}
+
+.autor-jezicak {
+    width: 34px;
+    padding: 12px 0;
+    background: #1d4f91;
+    color: white;
+    font-size: 13px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+}
+
+.autor-kartica {
+    display: flex;
+    gap: 12px;
+    width: 290px;
+    padding: 14px;
+    background: white;
+    border: 1px solid #ccc;
+}
+
+.autor-kartica img {
+    width: 70px;
+    height: 70px;
+}
+
+.autor-kartica b {
+    color: #12345f;
+}
+
+.autor-kartica p {
+    margin: 4px 0 6px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #555;
+}
+
+.autor-kartica a {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* footer */
+.footer {
+    margin-top: auto;
+    padding: 20px;
+    background-color: #12345f;
+    color: #cfd8e6;
+    font-size: 13px;
+    text-align: center;
+}
+
+.footer p {
+    margin: 4px 0;
+}
+
+.footer a {
+    color: #9fc0f5;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .top-bar {
+        text-align: center;
+    }
+
+    .top-bar span {
+        display: inline-block;
+        margin: 0 8px;
+    }
+
+    .menu {
+        position: static;
+    }
+
+    .menu > ul > li {
+        display: block;
+    }
+
+    .submenu {
+        position: static;
+        display: block;
+        box-shadow: none;
+    }
+
+    .submenu a {
+        padding-left: 35px;
+    }
+
+    .content {
+        margin: 15px 10px;
+        padding: 20px;
+    }
+
+    .slika-desno {
+        float: none;
+        max-width: 100%;
+        margin: 0 0 15px 0;
+    }
+
+    .autor {
+        display: none;
+    }
+}

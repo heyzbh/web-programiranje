@@ -1,0 +1,122 @@
+.toolbar select {
+    padding: 5px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.toolbar button.crveno {
+    background: #b3261e;
+}
+
+#akvarijum {
+    position: relative;
+    height: 480px;
+    background-color: #2f8fd0;
+    /* voda je svjetlija pri vrhu i tamnija pri dnu */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.25));
+    border: 8px solid #12345f;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.pijesak {
+    position: absolute;
+    left: -5%;
+    bottom: -20px;
+    width: 110%;
+    height: 70px;
+    background: #e3c98f;
+    border-radius: 50% 50% 0 0;
+}
+
+.zona {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    padding: 4px 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    text-align: right;
+    pointer-events: none;
+}
+
+.riba,
+.dekoracija {
+    position: absolute;
+    z-index: 2;
+    line-height: 1;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: top 0.8s;
+}
+
+.riba {
+    z-index: 3;
+    font-size: 44px;
+}
+
+.dekoracija {
+    font-size: 60px;
+}
+
+.vuce {
+    cursor: grabbing;
+    transition: none;
+}
+
+/* emoji ribe gledaju ulijevo, pa ih okrenemo kad plivaju udesno */
+.riba.desno {
+    transform: scaleX(-1);
+}
+
+/* dugme za brisanje, vidi se kad je mis na ribi */
+.obrisi {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    padding: 0 5px;
+    border: 1px solid #b3261e;
+    border-radius: 3px;
+    background: white;
+    color: #b3261e;
+    font: bold 13px/18px Arial, sans-serif;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.riba:hover .obrisi,
+.dekoracija:hover .obrisi {
+    opacity: 1;
+}
+
+.hrana {
+    position: absolute;
+    z-index: 4;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: #c8743a;
+}
+
+@media (hover: none) {
+    .obrisi {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 700px) {
+    #akvarijum {
+        height: 380px;
+    }
+
+    .riba {
+        font-size: 34px;
+    }
+
+    .dekoracija {
+        font-size: 46px;
+    }
+}

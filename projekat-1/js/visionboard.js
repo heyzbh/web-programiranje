@@ -1,6 +1,3 @@
-// ======= Vision Board Logic =======
-
-// Odaberi glavni element
 const board = document.getElementById("board");
 const addNoteBtn = document.getElementById("addNoteBtn");
 const addImageBtn = document.getElementById("addImageBtn");
@@ -8,10 +5,8 @@ const addQuoteBtn = document.getElementById("addQuoteBtn");
 const saveBtn = document.getElementById("saveBtn");
 const clearBtn = document.getElementById("clearBtn");
 
-// Boje za ljepljive bilješke
 const colors = ["color1", "color2", "color3", "color4", "color5", "color6"];
 
-// Primjeri citata
 const sampleQuotes = [
   "“Svaka dovoljno napredna tehnologija jednaka je magiji.” - Arthur C. Clarke",
   "“Prvo riješi problem, onda napiši kod.” - John Johnson",
@@ -20,25 +15,20 @@ const sampleQuotes = [
   "“Ko rano rani, dvije sreće grabi.” - narodna"
 ];
 
-// ======= Usluzni program za stvaranje stavki koje se mogu povlaciti i brisati =======
 function makeDraggable(el) {
-  // Kreiranje delete (X) button
   const delBtn = document.createElement("button");
   delBtn.textContent = "📌";
   delBtn.className = "delete-btn";
   el.appendChild(delBtn);
 
-  // Brisanje elementa na click
   delBtn.addEventListener("click", (e) => {
-    e.stopPropagation(); // prevent starting drag
+    e.stopPropagation();
     el.remove();
   });
 
-  // povlacenje (funkcija je u sajt.js)
   pomjerljivo(el);
 }
 
-// slucajna pozicija na ploci
 function randomX() {
   return Math.random() * Math.max(board.clientWidth - 240, 10) + "px";
 }
@@ -47,7 +37,6 @@ function randomY() {
   return Math.random() * (board.clientHeight - 200) + "px";
 }
 
-// ======= Dodaj Post It =======
 addNoteBtn.addEventListener("click", () => {
   const note = document.createElement("div");
   note.className = "note " + colors[Math.floor(Math.random() * colors.length)];
@@ -60,7 +49,6 @@ addNoteBtn.addEventListener("click", () => {
   board.appendChild(note);
 });
 
-// ======= Dodaj sliku =======
 const slikaInput = document.getElementById("slikaInput");
 addImageBtn.addEventListener("click", () => slikaInput.click());
 
@@ -92,7 +80,6 @@ slikaInput.addEventListener("change", () => {
   reader.readAsDataURL(slikaInput.files[0]);
 });
 
-// ======= Dodaj citat =======
 addQuoteBtn.addEventListener("click", () => {
   const q = document.createElement("div");
   q.className = "quote";
@@ -104,7 +91,6 @@ addQuoteBtn.addEventListener("click", () => {
   board.appendChild(q);
 });
 
-// ======= Snimi Visual Board =======
 saveBtn.addEventListener("click", saveBoard);
 
 function saveBoard() {
@@ -127,7 +113,6 @@ function saveBoard() {
   alert("Ploča je snimljena!");
 }
 
-// ======= Ucitaj Visual Board =======
 function loadBoard() {
   const data = localStorage.getItem("visionBoardItems");
   if (!data) return;
@@ -148,7 +133,6 @@ function loadBoard() {
 }
 loadBoard();
 
-// ======= Ocisti Visual Board =======
 clearBtn.addEventListener("click", () => {
   if (confirm("Da li sigurno želite očistiti ploču?")) {
     board.innerHTML = "";
@@ -156,7 +140,6 @@ clearBtn.addEventListener("click", () => {
   }
 });
 
-// ======= Snimi kao PDF i posalji mailom =======
 document.getElementById("pdfBtn").addEventListener("click", () => snimiPDF(board, "vision_board"));
 
 document.getElementById("mailBtn").addEventListener("click", () => {

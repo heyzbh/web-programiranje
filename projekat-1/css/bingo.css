@@ -34,7 +34,6 @@
     background: #f6f8fb;
 }
 
-/* klik na polje ga oznaci */
 .bingo-tabela td.oznaceno {
     background: #c9f0c0;
     text-decoration: line-through;

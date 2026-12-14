@@ -103,7 +103,6 @@ function pusti(el) {
     zapamti();
 }
 
-// plivanje i hranjenje, svakih 50 ms
 function plivaj() {
     const hrana = document.querySelectorAll(".hrana");
 
@@ -171,7 +170,6 @@ document.getElementById("dodajDekoracijuBtn").addEventListener("click", () => {
     dodajDekoraciju(document.getElementById("izborDekoracije").value);
 });
 
-// boja vode
 function promijeniVodu(boja) {
     akvarijum.style.backgroundColor = boja;
     bojaVode.value = boja;
@@ -201,7 +199,6 @@ document.getElementById("mailBtn").addEventListener("click", () => {
     posaljiMailom("Moj akvarijum", tekst);
 });
 
-// localStorage
 function zapamti() {
     const stavke = [];
     akvarijum.querySelectorAll(".riba, .dekoracija").forEach((el) => {
@@ -219,7 +216,6 @@ function zapamti() {
 function ucitaj() {
     const podaci = JSON.parse(localStorage.getItem("akvarijum"));
 
-    // prvi put stavim par riba i biljaka
     if (!podaci) {
         ["trava", "dvorac", "skoljka", "biljka"].forEach(dodajDekoraciju);
         ["delfin", "plava", "tropska", "tropska", "ajkula", "hobotnica", "rak"].forEach(dodajRibu);
@@ -238,5 +234,4 @@ function ucitaj() {
 
 ucitaj();
 
-// ribe se stalno pomjeraju pa snimim i kad se stranica zatvori
 window.addEventListener("beforeunload", zapamti);

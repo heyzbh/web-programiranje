@@ -1,4 +1,3 @@
-// Dodaj zadatak
 const modal = document.getElementById("taskModal");
 const taskInput = document.getElementById("taskInput");
 
@@ -8,7 +7,6 @@ document.getElementById("addTaskBtn").addEventListener("click", () => {
     taskInput.focus();
 });
 
-// Handle modal buttons
 document.getElementById("modalAdd").addEventListener("click", () => {
     let text = taskInput.value.trim();
     if (text === "") return;
@@ -20,7 +18,6 @@ document.getElementById("modalAdd").addEventListener("click", () => {
     osvjezi();
 });
 
-// Enter u inputu isto doda zadatak
 taskInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
         document.getElementById("modalAdd").click();
@@ -31,8 +28,6 @@ document.getElementById("modalCancel").addEventListener("click", () => {
     modal.style.display = "none";
 });
 
-
-// Kreiraj novi zadatak
 function createTask(text) {
     const task = document.createElement("div");
     task.classList.add("task");
@@ -65,7 +60,6 @@ function createTask(text) {
     return task;
 }
 
-// Handle Drag & Drop
 document.querySelectorAll(".taskList").forEach(list => {
     list.addEventListener("dragover", e => {
         e.preventDefault();
@@ -74,38 +68,32 @@ document.querySelectorAll(".taskList").forEach(list => {
     });
 });
 
-// Ocisti plocu
 const clearModal = document.getElementById("clearModal");
 
 document.getElementById("clearBoardBtn").addEventListener("click", () => {
     clearModal.style.display = "block";
 });
 
-// “DA - Ocisti plocu” button
 document.getElementById("clearYes").addEventListener("click", () => {
     document.querySelectorAll(".taskList").forEach(list => list.innerHTML = "");
     clearModal.style.display = "none";
     osvjezi();
 });
 
-// “NE - Cancel” button
 document.getElementById("clearNo").addEventListener("click", () => {
     clearModal.style.display = "none";
 });
 
-// Zatvori van modala
 window.addEventListener("click", e => {
     if (e.target === clearModal) {
         clearModal.style.display = "none";
     }
 });
 
-// Snimi plocu kao PNG ili PDF
 const ploca = document.getElementById("ploca");
 document.getElementById("saveBoardBtn").addEventListener("click", () => snimiPNG(ploca, "kanban_board"));
 document.getElementById("pdfBtn").addEventListener("click", () => snimiPDF(ploca, "kanban_board"));
 
-// Posalji mailom
 document.getElementById("mailBtn").addEventListener("click", () => {
     let tekst = "Moja Kanban ploča:\n";
     document.querySelectorAll(".column").forEach(kolona => {
@@ -121,7 +109,6 @@ window.addEventListener("click", e => {
     }
 });
 
-// ===== moje dodatno: brojac zadataka i pamcenje u localStorage =====
 function osvjezi() {
     const podaci = {};
 

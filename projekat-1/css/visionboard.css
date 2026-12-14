@@ -33,7 +33,6 @@
     background: #b3261e;
 }
 
-/* pluto ploca */
 #board {
     position: relative;
     height: 560px;
@@ -60,7 +59,6 @@
     box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.35);
 }
 
-/* boje papirica */
 .note.color1 { background: #fff38a; }
 .note.color2 { background: #ffb6c8; }
 .note.color3 { background: #b8ecff; }
@@ -96,7 +94,6 @@
     height: auto;
 }
 
-/* pin za brisanje, vidi se tek na hover */
 .delete-btn {
     position: absolute;
     top: -10px;

@@ -72,7 +72,6 @@
     transform: scaleX(-1);
 }
 
-/* dugme za brisanje, vidi se kad je mis na ribi */
 .obrisi {
     position: absolute;
     top: -4px;

@@ -1,5 +1,3 @@
-// funkcije koje koristi vise stranica
-
 function snimiPNG(element, ime) {
     html2canvas(element, { scale: 2 }).then((canvas) => {
         const link = document.createElement("a");
@@ -19,7 +17,6 @@ function snimiPDF(element, ime) {
     });
 }
 
-// pop-up za mail, isti kao modal na Kanbanu
 function posaljiMailom(naslov, tekst) {
     const modal = document.createElement("div");
     modal.className = "modal";
@@ -58,14 +55,12 @@ function posaljiMailom(naslov, tekst) {
     });
 }
 
-// Escape zatvara pop-up
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
         document.querySelectorAll(".modal").forEach((modal) => (modal.style.display = "none"));
     }
 });
 
-// povlacenje misem ili prstom (Vision Board i Akvarijum)
 function pomjerljivo(el, kraj) {
     let offsetX, offsetY;
 

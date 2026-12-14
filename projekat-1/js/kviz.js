@@ -1,6 +1,5 @@
 const total = 5;
 
-// tacni odgovori za svako pitanje
 const answers = {
     q1: ["a"],
     q2: ["a", "b", "c"],
@@ -15,7 +14,6 @@ function checkAnswers() {
     for (let i = 1; i <= total; i++) {
         const inputs = document.querySelectorAll(`input[name="q${i}"]`);
 
-        // uzmi samo oznacene i vrati njihove value ("a", "b"...)
         const selected = Array.from(inputs)
             .filter(input => input.checked)
             .map(input => input.value);
@@ -30,7 +28,6 @@ function checkAnswers() {
             score++;
         }
 
-        // oboji red pitanja zeleno ili crveno
         const red = inputs[0].closest("tr");
         red.classList.remove("tacno", "netacno");
         red.classList.add(pogodio ? "tacno" : "netacno");
@@ -41,7 +38,6 @@ function checkAnswers() {
     rezultat.className = score === total ? "sve-tacno" : "";
 }
 
-// Pokusaj ponovno: obrisi odgovore, rezultat i boje, pa se vrati na vrh
 function tryAgain() {
     document.getElementById("kviz").reset();
 

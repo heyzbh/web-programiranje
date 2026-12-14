@@ -1,4 +1,3 @@
-// ====== DOM elementi ======
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
@@ -12,7 +11,6 @@ const saveBtn = document.getElementById("saveBtn");
 const pdfBtn = document.getElementById("pdfBtn");
 const bojeDugmad = document.querySelectorAll(".boja");
 
-// ====== pocetne postavke ======
 let drawing = false;
 let currentColor = colorPicker.value;
 let isErasing = false;
@@ -25,7 +23,6 @@ function obojiPozadinu() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 
-// ====== crtanje ======
 function startDraw(e) {
     drawing = true;
     draw(e);
@@ -60,13 +57,11 @@ function draw(e) {
     ctx.moveTo(x, y);
 }
 
-// mis
 canvas.addEventListener("mousedown", startDraw);
 canvas.addEventListener("mouseup", endDraw);
 canvas.addEventListener("mouseleave", endDraw);
 canvas.addEventListener("mousemove", draw);
 
-// mobitel / tablet
 canvas.addEventListener("touchstart", startDraw);
 canvas.addEventListener("touchmove", (e) => {
     draw(e);
@@ -74,7 +69,6 @@ canvas.addEventListener("touchmove", (e) => {
 });
 canvas.addEventListener("touchend", endDraw);
 
-// ====== toolbar ======
 colorPicker.addEventListener("input", () => {
     currentColor = colorPicker.value;
     isErasing = false;
@@ -83,7 +77,6 @@ colorPicker.addEventListener("input", () => {
     bojeDugmad.forEach((b) => b.classList.remove("izabrana"));
 });
 
-// gotove boje
 bojeDugmad.forEach((dugme) => {
     dugme.style.background = dugme.dataset.boja;
 
@@ -130,7 +123,6 @@ saveBtn.addEventListener("click", () => {
     link.click();
 });
 
-// snimanje u PDF preko jsPDF biblioteke
 pdfBtn.addEventListener("click", () => {
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [canvas.width, canvas.height] });

@@ -58,6 +58,10 @@ function posaljiMailom(naslov, tekst) {
     });
 }
 
+// godina u footeru, da je ne moram mijenjati svake godine
+const godina = document.getElementById("godina");
+if (godina) godina.textContent = new Date().getFullYear();
+
 // escape zatvara modal
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {

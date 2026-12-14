@@ -36,10 +36,12 @@ function endDraw() {
 function draw(e) {
     if (!drawing) return;
 
+    // canvas na ekranu moze biti manji nego stvarno pa preracunam koordinate
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
     const scaleY = canvas.height / rect.height;
 
+    // mis ili prst
     const clientX = e.clientX || e.touches?.[0]?.clientX;
     const clientY = e.clientY || e.touches?.[0]?.clientY;
 
@@ -51,6 +53,7 @@ function draw(e) {
     // gumica crta bojom pozadine
     ctx.strokeStyle = isErasing ? bojaPozadine : currentColor;
 
+    // linija od prosle tacke do ove
     ctx.lineTo(x, y);
     ctx.stroke();
     ctx.beginPath();
@@ -65,7 +68,7 @@ canvas.addEventListener("mousemove", draw);
 canvas.addEventListener("touchstart", startDraw);
 canvas.addEventListener("touchmove", (e) => {
     draw(e);
-    e.preventDefault();
+    e.preventDefault(); // da se stranica ne scrolla dok crtam
 });
 canvas.addEventListener("touchend", endDraw);
 
@@ -123,6 +126,7 @@ saveBtn.addEventListener("click", () => {
     link.click();
 });
 
+// whiteboard je vec canvas pa ne treba html2canvas
 pdfBtn.addEventListener("click", () => {
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [canvas.width, canvas.height] });

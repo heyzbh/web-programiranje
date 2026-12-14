@@ -1,3 +1,4 @@
+// zajednicko za vise stranica: snimanje, mail i povlacenje
 function snimiPNG(element, ime) {
     html2canvas(element, { scale: 2 }).then((canvas) => {
         const link = document.createElement("a");
@@ -10,6 +11,7 @@ function snimiPNG(element, ime) {
 function snimiPDF(element, ime) {
     html2canvas(element, { scale: 2 }).then((canvas) => {
         const { jsPDF } = window.jspdf;
+        // pdf iste velicine kao slika, landscape ako je sira nego visa
         const orijentacija = canvas.width > canvas.height ? "landscape" : "portrait";
         const pdf = new jsPDF({ orientation: orijentacija, unit: "px", format: [canvas.width, canvas.height] });
         pdf.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, canvas.width, canvas.height);
@@ -17,6 +19,7 @@ function snimiPDF(element, ime) {
     });
 }
 
+// modal pravim u js-u da ga ne kopiram u svaki html
 function posaljiMailom(naslov, tekst) {
     const modal = document.createElement("div");
     modal.className = "modal";
@@ -55,17 +58,20 @@ function posaljiMailom(naslov, tekst) {
     });
 }
 
+// escape zatvara modal
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
         document.querySelectorAll(".modal").forEach((modal) => (modal.style.display = "none"));
     }
 });
 
+// pointer eventi rade i za mis i za prst, kraj() se pozove kad se pusti
 function pomjerljivo(el, kraj) {
     let offsetX, offsetY;
 
     el.addEventListener("pointerdown", (e) => {
         if (e.target.tagName === "BUTTON") return;
+        // koliko je mis udaljen od ugla elementa, da ne skoci
         offsetX = e.clientX - el.offsetLeft;
         offsetY = e.clientY - el.offsetTop;
         el.classList.add("vuce");

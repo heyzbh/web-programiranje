@@ -96,7 +96,7 @@ a:hover {
     background-color: rgba(0, 0, 0, 0.25);
 }
 
-/* padajuci podmeni za Student Fun Zone */
+/* padajuci podmeni za student fun zone */
 .submenu {
     display: none;
     position: absolute;
@@ -246,7 +246,7 @@ a:hover {
     font-weight: bold;
 }
 
-/* traka sa alatima (Whiteboard i Akvarijum) */
+/* traka sa alatima (whiteboard i akvarijum) */
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -305,7 +305,7 @@ a:hover {
     color: #666;
 }
 
-/* pop-up (Kanban i slanje mailom) */
+/* pop-up (kanban i slanje mailom) */
 .modal {
     display: none;
     position: fixed;

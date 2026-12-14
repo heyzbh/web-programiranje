@@ -28,6 +28,7 @@ document.getElementById("modalCancel").addEventListener("click", () => {
     modal.style.display = "none";
 });
 
+// zadatak sa x dugmetom, vuce se preko html5 drag and drop
 function createTask(text) {
     const task = document.createElement("div");
     task.classList.add("task");
@@ -60,6 +61,7 @@ function createTask(text) {
     return task;
 }
 
+// kad zadatak predje preko kolone prebaci ga u nju
 document.querySelectorAll(".taskList").forEach(list => {
     list.addEventListener("dragover", e => {
         e.preventDefault();
@@ -109,6 +111,7 @@ window.addEventListener("click", e => {
     }
 });
 
+// broji zadatke po kolonama i snima plocu
 function osvjezi() {
     const podaci = {};
 

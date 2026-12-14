@@ -28,6 +28,7 @@ function checkAnswers() {
             score++;
         }
 
+        // oboji red zeleno ili crveno
         const red = inputs[0].closest("tr");
         red.classList.remove("tacno", "netacno");
         red.classList.add(pogodio ? "tacno" : "netacno");

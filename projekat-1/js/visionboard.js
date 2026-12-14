@@ -15,6 +15,7 @@ const sampleQuotes = [
   "“Ko rano rani, dvije sreće grabi.” - narodna"
 ];
 
+// svaki element dobije pin za brisanje i moze se vuci
 function makeDraggable(el) {
   const delBtn = document.createElement("button");
   delBtn.textContent = "📌";
@@ -53,6 +54,7 @@ const slikaInput = document.getElementById("slikaInput");
 addImageBtn.addEventListener("click", () => slikaInput.click());
 
 slikaInput.addEventListener("change", () => {
+  // citam sliku kao base64 da se moze snimiti
   const reader = new FileReader();
   reader.onload = () => {
     const original = new Image();
@@ -93,6 +95,7 @@ addQuoteBtn.addEventListener("click", () => {
 
 saveBtn.addEventListener("click", saveBoard);
 
+// snimam html i poziciju svakog elementa
 function saveBoard() {
   const items = [];
   document.querySelectorAll("#board > div").forEach((el) => {
